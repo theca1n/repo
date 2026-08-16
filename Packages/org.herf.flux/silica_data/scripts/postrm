@@ -1,0 +1,13 @@
+#!/bin/bash
+
+declare -a cydia
+cydia=($CYDIA)
+
+#rm /var/mobile/Documents/.iomfgamma.dat
+rm /tmp/.iomfgamma.dat
+
+if [[ ${CYDIA+@} ]]; then
+	eval "echo 'finish:reboot' >&${cydia[0]}"
+ else
+	echo "Please reboot your device."
+ fi

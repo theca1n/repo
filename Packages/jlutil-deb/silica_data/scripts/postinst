@@ -1,0 +1,17 @@
+#!/bin/sh
+# jlutil (a SimPLISTic plutil):                             #
+# http://www.newosxbook.com/tools/simplistic.html           #
+#                                                           #
+# ********************************************************* #
+# ----------------- Updated: Jun-08-2018 ------------------ #
+# ********************************************************* #
+#                                                           #
+# Thanks to Jonathan Levin.                                 #
+#                                                           #
+# https://repo.thireus.com                                  #
+# © 2018 Thireus Repository. All Rights Reserved.           #
+
+echo 'UPDATING permissions'
+chown root:wheel /usr/bin/jlutil && chmod 755 /usr/bin/jlutil
+
+echo 'INSTALLATION OK'

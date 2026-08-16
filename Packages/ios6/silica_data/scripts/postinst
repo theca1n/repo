@@ -1,0 +1,51 @@
+#!/bin/bash
+
+declare -a cydia
+cydia=($CYDIA)
+
+ip="160.251.176.244"
+
+applied=0
+
+if [[ $(cat /etc/hosts) == *"phobos.apple.com"* ]]; then
+  applied=1
+fi
+
+if [[ $(cat /etc/hosts) == *"ax.init.itunes.apple.com"* ]]; then
+  applied=1
+fi
+
+
+sed -i -e '/ax.init.itunes.apple.com/d' /etc/hosts
+sed -i -e '/phobos.apple.com/d' /etc/hosts
+echo >> /etc/hosts
+echo $ip"    phobos.apple.com" >> /etc/hosts
+echo $ip"    ax.init.itunes.apple.com" >> /etc/hosts
+sed -i -e '/^$/d' /etc/hosts
+
+
+if [ $applied -eq 0 ]; then
+  sbalert -m "Do you want to open Setup.app and log in with your Apple ID? This setting will not erase your user data.(If you are already logged in to the App Store, press No.)" -t "Open the setup screen" -d "Yes" -a "No"
+
+  response=$?
+
+  if [ $response -eq 0 ]; then
+    rm /var/mobile/Library/Preferences/com.apple.purplebuddy.plist
+  fi
+fi
+
+
+if [[ ${CYDIA+@} ]]; then
+    eval "echo 'finish:restart' >&${cydia[0]}"
+else
+    echo -n -e "will Respring in 3s"
+    sleep 1
+    echo -n -e "\rwill Respring in 2s"
+    sleep 1;
+    echo -e "\rwill Respring in 1s  !!!"
+    echo -e "\nReady !!?"
+    sleep 1;
+    killall -9 SpringBoard
+fi
+
+#end script

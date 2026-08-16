@@ -1,0 +1,12 @@
+#!/bin/sh
+if [ ! -e '/usr/libexec/installd.backup' ]
+then
+mv /usr/libexec/installd /usr/libexec/installd.backup
+else
+echo "Seems you already have patched the needed files, overwriting changed files";
+fi
+mkdir /var/mobile/Documents/
+mkdir /Applications/Documents/
+chmod -R 777 /var/mobile/Documents/
+chmod -R 777 /Applications/Documents/
+exit 0

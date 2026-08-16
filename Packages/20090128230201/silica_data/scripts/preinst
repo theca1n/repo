@@ -1,0 +1,19 @@
+#!/bin/sh
+# preinst script
+if [ "$1" == "upgrade" ] ; then
+  if [ -f /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation.bak ]
+  then
+    cp -p /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation.bak /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation
+  else
+    cp -p /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation.bak
+  fi
+else
+  if [ ! -f /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation.bak ]
+  then
+  if [ -f /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation ]
+  then
+    cp -p /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation.bak
+  fi
+  fi
+fi
+exit 0

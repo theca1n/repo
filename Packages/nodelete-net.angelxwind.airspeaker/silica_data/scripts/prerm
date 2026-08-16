@@ -1,0 +1,8 @@
+#!/bin/sh
+#karen was here o u o
+echo Killing Preferences...
+killall -9 Preferences
+echo Preferences killed.
+echo Stopping AirSpeaker daemon...
+launchctl unload /Library/LaunchDaemons/net.angelxwind.airspeaker.plist
+echo AirSpeaker daemon stopped.

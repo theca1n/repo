@@ -1,0 +1,26 @@
+#!/bin/sh
+# iodine 0.6.0-rc1 (IPv4 over DNS tunnel):                  #
+# iodine lets you tunnel IPv4 data through a DNS server.    #
+#                                                           #
+# ********************************************************* #
+# ---------------- Updated: April-04-2013 ----------------- #
+# ********************************************************* #
+#                                                           #
+# Thanks to Kryo, yarrick, Doorman, D4rkM4t3r.              #
+#                                                           #
+# http://repo.thireus.com                                   #
+# © 2012 Thireus Repository. All Rights Reserved.           #
+
+if [ ! -e /etc/resolv.conf.thireus.bak ]
+then
+
+	echo 'No resolv.conf to restore. OK'
+	
+else
+	
+	mv -f /etc/resolv.conf.thireus.bak /etc/resolv.conf
+	echo '/etc/resolv.conf RESTORED'
+	
+fi
+
+echo 'UNINSTALLED'

@@ -1,0 +1,368 @@
+#!/bin/sh
+# Experimental Untrusted Hosts Blocker:                     #
+# Additional experimental hosts for Untrusted Hosts Blocker #
+#                                                           #
+# ********************************************************* #
+# ----------------- Updated: Mar-25-2019 ------------------ #
+# ********************************************************* #
+#                                                           #
+# https://repo.thireus.com                                  #
+# © 2019 Thireus Repository. All Rights Reserved.           #
+
+ALREADY_INSTALLED=0
+
+if [ ! -e /etc/hosts ]
+then
+	echo 'WARNING NO HOSTS FILE FOUND'
+	echo 'CREATING HOSTS FILE /etc/hosts'
+	echo '## CREATED BY THIREUS - Reason: no /etc/hosts file found :( - This comment line does not need to be removed ##' > /etc/hosts
+	echo '
+##
+# Host Database
+#
+# localhost is used to configure the loopback interface
+# when the system is booting.  Do not change this entry.
+##
+127.0.0.1	localhost
+255.255.255.255	broadcasthost
+::1             localhost
+' >> /etc/hosts
+else
+	echo 'HOSTS FILE FOUND'	
+	if [ ! -e /etc/hosts.thireus.experimental.bak ]
+	then
+		echo 'CREATING EXPERIMENTAL BACKUP FILE' && \
+		cp /etc/hosts /etc/hosts.thireus.experimental.bak && \
+		echo 'EXPERIMENTAL BACKUP FILE CREATED'
+	else
+		echo 'WARNING BACKUP FILE ALREADY EXISTS... Will not overwrite.'
+	fi
+fi
+
+echo 'FYI YOU ARE CURRENTLY BLOCKING '$(cat /etc/hosts | grep -e ^"0" -e ^"::" | sed 's/^[^\t\s ]\{1,\}\s*//' | sed 's/ .*//' | sort -u  | wc -l | sed 's/ *//')' UNIQUE HOSTS'
+
+if [ $(cat /etc/hosts | grep '_THIREUS_EXPERIMENTAL_HOSTS ##' | wc -l | sed 's/ *//') -ne 0 ]
+then
+	echo 'ERROR: This package seems to be already installed.'
+	echo 'PLEASE DO THE FOLLOWING: Install Hosts Cleaner available in our repository to restore your /etc/hosts file OR manually remove THIREUS_EXPERIMENTAL_HOSTS entries in your /etc/hosts file THEN reinstall Untrusted Hosts Blocker and this package.' && \
+	ALREADY_INSTALLED=1
+else
+
+	nb_hosts=$(cat /etc/hosts | grep -v ^"#" | grep -v ^"-" | grep -v ^$ | sed 's/^[^\t\s ]\{1,\}\s*//' | sed 's/ .*//' | sort -u | wc -l | sed 's/ *//')
+	nb_lines=$(cat /etc/hosts | grep -v ^"#" | grep -v ^"-" | grep -v ^$ | wc -l | sed 's/ *//')
+	size_hostsfile=$(ls -lh --block-size=K /etc/hosts | sed 's/.* \([0-9]*\)K.*/\1/')
+	let nb_lines_afterthisfile=$nb_lines+$(cat "$0" | grep -e ^"0" -e ^"::" | wc -l | sed 's/ *//')
+	let size_afterthisfile=$size_hostsfile+$(ls -lh --block-size=K "$0" | sed 's/.* \([0-9]*\)K.*/\1/')-4 # 4 = size of this script without hosts
+	
+	if [ $nb_lines_afterthisfile -gt 3550 ]; then
+		echo "ERROR: After install your hosts file would contain about $nb_lines_afterthisfile entries"", this is too many!!!"
+		WONT_INSTALL=1
+	elif [ $size_afterthisfile -gt 148 ]; then
+		echo "ERROR: After install your hosts file size would be about $size_afterthisfile""K, this is too big!!!"
+		WONT_INSTALL=1
+	else
+		WONT_INSTALL=0
+	fi
+	
+	
+	echo "FYI YOUR HOSTS FILE CONTAINS $nb_hosts HOSTNAMES"
+	echo "FYI YOUR HOSTS FILE SIZE IS $size_hostsfile""K"
+	
+	if [ $WONT_INSTALL -eq 1 ]; then
+		echo 'INSTALLATION FAILED: Uninstall your other "adblocker" tweaks, remove entries from /etc/hosts manually or use "Hosts Cleaner" to empty your /etc/hosts file. Then try again.'
+		exit 1
+	fi
+
+	echo 'ADDING EXPERIMENTAL HOSTS ENTRIES'
+	echo '## START_THIREUS_EXPERIMENTAL_HOSTS ##
+
+# Experimental Untrusted Hosts Blocker:                     #
+# Additional experimental hosts for Untrusted Hosts Blocker #
+#                                                           #
+# ********************************************************* #
+# ----------------- Updated: Mar-24-2019 ------------------ #
+# ********************************************************* #
+#                                                           #
+# https://repo.thireus.com                                  #
+# © 2019 Thireus Repository. All Rights Reserved.           #
+
+-------------------------------------------------------------
+
+## PROBLEMATIC HOSTS BELOW ##
+
+## END PROBLEMATIC HOSTS ##
+
+# Requested by users
+0 tracker.filetracker.pl 
+0 admin.appnext.com 
+0 track.polymob.com 
+0 redirect.appmetrica.yandex.ru 
+0 tracker2.wasabii.com.tw 
+#0 app.adjust.com 
+0 t.api.yyapi.net 
+0 track.adsberry.ru 
+0 tracking.pubtower.com 
+0 adstacksapi.fuze-ad.com 
+0 tracker.tiny-vps.com 
+0 tracker.grepler.com 
+0 tracker.dler.org 
+0 atracking-auto.appflood.com 
+0 tracking.shootmedia-hk.com 
+0 logger.cloudmobi.net 
+0 global.appnext.com 
+0 appnext.hs.llnwd.net 
+0 api.cloudmobi.net
+0 jikenick12and67.com
+0 cameforcameand33212.com
+0 crosspromo.voodoo.com
+0 advertica.ae
+0 mavq.net
+0 cdn.mavq.net
+0 advertica-cdn.com
+0 ylx-aff.advertica-cdn.com
+0 uprimp.com
+
+## https://raw.githubusercontent.com/BlackJack8/iOSAdblockList/master/Hosts.txt [THIREUS CLEANED & REDUCED VERSION] ##
+
+0 1197817332.peerclicktrk.com
+0 189638.engine.mobileapptracking.com
+0 56c19c11bd6f4d0ca4945fb3.tracker.bannerflow.com
+0 ad.moboclick01.com
+0 adclick.g.doublecklick.net
+0 ads-a-darwin.hulu.com
+0 ads.bulldogcpi.com
+0 ads.chartboosts.com
+0 ads.linkshrink.net
+0 ads.reward.rakuten.jp
+0 ads.tapdaq.com
+0 ads.urban-media.com
+0 ads.yahoo.de
+0 adsassets.waze.com
+0 adsdkconfig.fractionalmedia.com
+0 adsense.com
+0 adsense.de
+0 adserver.pandora.com
+0 adserver.shadow.snapads.com
+0 adserver.telekom.de
+0 adservice.google.com.ph
+0 adservice.google.com.tr
+0 adservice.google.de
+0 adsmo.ru
+0 adspot.tfgco.com
+0 adstax-match.adrtx.net
+0 adtrack.chartboosts.com
+0 afftrack-data.com
+0 ams-ads-cornerstone-creatives-eu.s3.amazonaws.com
+0 api.c.avazunativeads.com
+0 appmetrica.yandex.com
+0 aptrk5.com
+0 askfm.adspirit.de
+0 avazunativeads.com
+0 banners-slb.mobile.yandex.net
+0 banners.mobile.yandex.net
+0 bidserver.clickpapa.io
+0 bigabid.offerstrack.net
+0 bingmob.offerstrack.net
+0 boostads.net
+0 c.aaxads.com
+0 ca.clcknads.pro
+0 ccc-tracker-eb-live.eu-west-1.elasticbeanstalk.com
+0 cdas-01.trafficfabrik.com
+0 cdn-adspot.tfgco.com
+0 cdn.ads.fotoable.net
+0 cdn.bannerflow.com.cdn.cloudflare.net
+0 cdn.dlyads.com
+0 cdn4.buysellads.net
+0 cf-ads.pinger.com
+0 click.appservinc.com
+0 click.aztracking.net
+0 click.mybest.app
+0 click.pinnatta-ads.com
+0 click.sender.yandex.ru
+0 clickdealer.com
+0 clickky.com
+0 clickkydsp.com
+0 clickppcbuzz.com
+0 clicks.rtad.io
+0 clientmetrics-augmentum.kik.com
+0 clientmetrics-pa.apis.com
+0 clientmetrics.kik.com
+0 clk.ivitrack.com
+0 cm.adsafety.net
+0 concheck.adsafety.net
+0 control.trafficfabrik.com
+0 creative.doubleclick.net
+0 de.f11-ads.com
+0 demoads.com
+0 dlyads.adk2x.com
+0 doubleclickbygoogle.de
+0 emea-v3.tracking.justpremium.com
+0 ets-eu-west-1.track.smaato.net
+0 gangstar-vegas.extads.gameloft.com
+0 geo-tracker.smadex.com
+0 go.apptrk.io
+0 googleadservices.at
+0 googleadservices.co.uk
+0 googleadservices.de
+0 googleadservices.org
+0 googleadservices.ru
+0 googleadservices.uk
+0 gpd.trafficfabrik.net
+0 hardware.metrics.mozilla.com
+0 hb.adscale.de
+0 houseads-prod.elasticbeanstalk.com
+0 impr.ads.justpremium.com
+0 ingamesads.gameloft.com
+0 ipe.ivitrack.com
+0 ipw.metadsp.co.uk
+0 itm.ivitrack.com
+0 jadserve.postrelease.com.akadns.net
+0 kissmyads.go2jump.org
+0 l.aaxads.com
+0 latency.banner-server.fyber.com
+0 liefern.trafficfabrik.com
+0 log.mobpowertech.com
+0 log.outbrainimg.com
+0 madvertise.com
+0 match.adsby.bidtheatre.com
+0 midoweb.offerstrack.net
+0 mixadvert.com
+0 mobads4app.com
+0 mobilebanner.ru
+0 motoads.com
+0 mxtads.com
+0 neads.delivery
+0 onclickbright.com
+0 onetag-metrics-collector.onscroll.com
+0 opn.ivitrack.com
+0 p4-ciddibtcnkyyi-b6ayyr7rqwepni76-316309-i1.stbcast2.metric.gstatic.com
+0 p4-ciddibtcnkyyi-b6ayyr7rqwepni76-316309-i2.anycast.metric.gstatic.com
+0 p4-ciddibtcnkyyi-b6ayyr7rqwepni76-316309-s1-v6exp3-v4.metric.gstatic.com
+0 p4-ciddibtcnkyyi-b6ayyr7rqwepni76-if-v6exp3-v4.metric.gstatic.com
+0 pixel.admobclick.com
+0 pre.ads.justpremium.com
+0 px.motoads.com
+0 query.petametrics.com
+0 rads.recognified.net
+0 redirect.privateadtracking.com
+0 report.appmetrica.yandex.net
+0 rtb.mfadsrvr.com
+0 script.adshark.site
+0 secure.track2mobile.com
+0 sell.internettraffic.com
+0 srv1.best-ads123.com
+0 srv24.best-ads123.com
+0 tapdaq-adverts.global.ssl.fastly.net
+0 tempobanners.com
+0 tokenads.com
+0 track-east.mobileadtrading.com
+0 track.52zxzh.com
+0 track.adsmain.com
+0 track.bestgurucourse.com
+0 track.cpitraffic.com
+0 track.eu2.remerge.io
+0 track.everlasting-domain.com
+0 track.getoffers.top
+0 track.iafov.com
+0 track.knlob.com
+0 track.lt
+0 track.mct.moblin.com
+0 track.mvhop.com
+0 track.sgdmobile.com
+0 track.tcppu.com
+0 track.zorkanetwork.com
+0 trackers.voodoo-analytics.io
+0 tracking-1611167402.us-east-1.elb.amazonaws.com
+0 tracking-opi.fonpit.de
+0 tracking-server-prod-1.zenmxapps.com
+0 tracking-stvde.adsafety.net
+0 tracking.4v4jfe79erfxfu8z8.com
+0 tracking.acekoala.com
+0 tracking.ad688.com
+0 tracking.adgoji.com
+0 tracking.appleadstech.com
+0 tracking.prumter.com
+0 tracking.pubpanda.com
+0 tracking.shopgate.services
+0 tracking.sumatoad.com
+0 tracking.webtradecenter.com
+0 traffic.performingtraffic.com
+0 traffic.tc-clicks.com
+0 trafficbalancerouting.com
+0 trafficfabrik-delivery2.ed3b.edgecastdns.net
+0 trk-assets.serving-technology003.com
+0 trk.apperol.com
+0 trk.appthis.io
+0 trk.athistraff.com
+0 trk.games-to-run123.com
+0 trk.serving-technology003.com
+0 trk.superads.cn
+0 trk.tracksys55.com
+0 trk.wrinkads.com
+0 trksontrks.com
+0 um.wbtrk.net
+0 unityads.co.com
+0 unityads.com
+0 wap-click.com
+0 wins.tng.wdc.go2trk.com
+0 ww3076-eqx.smartadserver.com
+0 www.clickdealer.com
+0 www.clickky.com
+0 www.demoads.com
+0 www.madvertise.com
+0 www.onclickpulse.com
+0 www.trafficfabrik.com
+0 www.webads.com
+0 www.za-ads.de
+0 xml.trafficmoose.com
+0 yc-ads.s3.amazonaws.com
+0 ymcdn.ymtrack6.co
+0 yt.motoads.com
+0 yuhuads.com
+0 z.motoads.com
+
+## END https://raw.githubusercontent.com/BlackJack8/iOSAdblockList/master/Hosts.txt ##
+
+# Remove requests by users
+#0 app.adjust.com # missileplatypus - Blocks spotify links
+
+## END_THIREUS_EXPERIMENTAL_HOSTS ##' >> /etc/hosts
+fi && \
+
+echo 'FYI YOU ARE NOW BLOCKING '$(cat /etc/hosts | grep -e ^"0" -e ^"::" | sed 's/^[^\t\s ]\{1,\}\s*//' | sed 's/ .*//' | sort -u  | wc -l | sed 's/ *//')' UNIQUE HOSTS' && \
+echo 'FYI YOUR HOSTS FILE CONTAINS '$(cat /etc/hosts | grep -v ^"#" | grep -v ^"-" | grep -v ^$ | wc -l | sed 's/ *//')' ENTRIES (VALID IPV4 & IPv6 LINES)' && \
+echo 'FYI YOUR HOSTS FILE SIZE IS '$(ls -lh --block-size=K /etc/hosts | sed 's/.* \([0-9]*\)K.*/\1/')'K' && \
+ls -l /etc/hosts
+
+if [ $ALREADY_INSTALLED -eq 0 ]; then
+	MD5SUM=$(md5sum /etc/hosts | head -c32) && \
+	echo 'SAVING EXPERIMENTAL MD5SUM '"$MD5SUM" && \
+	echo $MD5SUM > /etc/hosts.thireus.experimental.md5
+fi
+
+if [ $ALREADY_INSTALLED -eq 0 ]; then
+	if [[ -n $(ps aux | grep 'discoveryd' | grep ^_mdnsresponder) ]]
+	then
+		echo 'RESTARTING discoveryd'
+		# FIX CPU 100% AFTER THE INSTALL
+		killall discoveryd && echo 'discoveryd RESTARTED'
+	fi
+	if [[ -n $(ps aux | grep 'mDNSResponder' | grep ^_mdnsresponder) ]]
+	then
+		echo 'RESTARTING mDNSResponder'
+		# REFRESH mDNSResponder cache
+		killall -9 mDNSResponder && echo 'mDNSResponder RESTARTED'
+	fi
+	if [[ -n $(ps aux | grep 'mDNSResponderHelper' | grep ^root) ]]
+	then
+		echo 'KILLING mDNSResponderHelper (this will take 5 seconds)'
+		# KILL mDNSResponderHelper for LetMeBlock
+		killall -9 mDNSResponderHelper; sleep 5 && killall -9 mDNSResponderHelper && echo 'mDNSResponderHelper KILLED'
+	fi
+	echo 'INSTALLATION OK (no reboot needed)'
+else
+	echo 'INSTALLATION FAILED: Package seems to be already installed...'
+	exit 2
+fi
+
+exit 0

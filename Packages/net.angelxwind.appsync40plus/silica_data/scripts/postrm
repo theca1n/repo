@@ -1,0 +1,4 @@
+#!/bin/bash
+
+foo=$(rm -rf /var/mobile/appsync/)
+

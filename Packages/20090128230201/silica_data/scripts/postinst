@@ -1,0 +1,28 @@
+#!/bin/bash
+
+if [[ $1 == configure ]]
+then
+    src="/var/root/MobileInstallation_tmp"
+    fwver=""
+    fwver=`sw_vers -productVersion`
+    patchprog="$src/${fwver}/mobileinstallation_patch"
+
+    if [ -e "$patchprog" ]
+    then
+	cd "$src/${fwver}"
+        ./mobileinstallation_patch
+	cp -p /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation.patched
+	ldid -s /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation.patched
+	cp -p /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation.patched /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation
+        rm /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation.patched
+        rm -fr $src
+	echo "Please reboot your iPhone / iPod Touch !!!"
+	echo "Please reboot your iPhone / iPod Touch !!!"
+	echo "Please reboot your iPhone / iPod Touch !!!"
+        exit 0
+    else
+        echo "MobileInstallation Patch not supported."
+        rm -fr $src
+        exit 1
+    fi
+fi

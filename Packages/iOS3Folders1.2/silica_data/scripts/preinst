@@ -1,0 +1,22 @@
+#!/bin/bash
+
+echo "Please wait a second, configuring filesystem for Folders..."
+
+rm -f -r /private/var/mobile/Library/Preferences/com.darlo770.folders/
+
+if [ -a "/private/var/mobile/Library/Preferences/springboardFolderStash" ]; then
+rm -f -r "/private/var/mobile/Library/Preferences/springboardFolderStash"
+fi
+
+rm -r -f /Applications/com.springboard.folder*
+
+mkdir /private/var/mobile/Library/Preferences/springboardFolderStash
+for i in {1..50}
+do
+	mkdir /private/var/mobile/Library/Preferences/springboardFolderStash/com.springboard.folder$i.app
+	ln -s /private/var/mobile/Library/Preferences/springboardFolderStash/com.springboard.folder$i.app /Applications/com.springboard.folder$i.app
+done
+chmod -R 777 /private/var/mobile/Library/Preferences/springboardFolderStash
+
+echo "Done!"
+exit 0

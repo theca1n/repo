@@ -1,0 +1,8 @@
+#!/bin/sh
+#karen was here o u o
+echo Killing apps...
+killall Trillian MobileMail MobileSMS YouTube maps Google\ Maps Facebook Skype Skype4Life LINE Messenger Preferences Tumblr Twitter MobileSlideShow
+echo Apps killed.
+echo Cleaning up disabled mikoto dylibs from iCleaner Pro...
+rm -fv /Library/MobileSubstrate/DynamicLibraries/mikoto*.disabled
+echo Cleaned up.

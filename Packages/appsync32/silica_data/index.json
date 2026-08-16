@@ -1,0 +1,1 @@
+{"bundle_id": "us.hackulo.appsync32", "name": "AppSync for OS 3.2", "version": "1.0.2", "tagline": "AppSync patches the installd file on your device", "homepage": "https://shuga.co/", "developer": {"name": "Dissident ", "email": ""}, "maintainer": {"name": "Dissident ", "email": ""}, "section": "Utilities", "works_min": "", "works_max": "", "featured": "", "provides": "appsync"}

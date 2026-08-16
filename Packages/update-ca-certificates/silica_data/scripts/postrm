@@ -1,0 +1,22 @@
+#!/bin/sh
+# update-ca-certificates modified by Thireus to run on iOS. #
+#                                                           #
+# ********************************************************* #
+# ---------------- Updated: March-07-2013 ----------------- #
+# ********************************************************* #
+#                                                           #
+# Thanks to Fumitoshi UKAI & Philipp Kern for their work.   #
+#                                                           #
+# http://repo.thireus.com                                   #
+# © 2012 Thireus Repository. All Rights Reserved.           #
+
+echo 'REMOVING ca-certificates directories' && \
+rm -rf /usr/share/ca-certificates && \
+rm -rf /usr/local/share/ca-certificates && \
+rm -rf /etc/ca-certificates && \
+echo 'REMOVING ca-certificates.conf' && \
+rm -f /etc/ca-certificates.conf && \
+echo 'DELETING broken symbolic links in /etc/ssl/certs' && \
+find -L /etc/ssl/certs -type l -delete
+
+echo 'UNINSTALLED'

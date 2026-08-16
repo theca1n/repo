@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "92.222.69.160 gdata.youtube.com" >> /etc/hosts

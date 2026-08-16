@@ -1,0 +1,16 @@
+#!/bin/sh
+# stunnel 5.48 (HTTPS Proxy):                               #
+# The stunnel program is designed to work as an SSL         #
+# encryption wrapper between remote client and local        #
+# (inetd-startable) or remote server.                       #
+#                                                           #
+# ********************************************************* #
+# ----------------- Updated: Nov-15-2014 ------------------ #
+# ********************************************************* #
+#                                                           #
+# Thanks to Michal Trojnara.                                #
+#                                                           #
+# https://repo.thireus.com                                  #
+# © 2017 Thireus Repository. All Rights Reserved.           #
+
+echo 'UNINSTALLED'

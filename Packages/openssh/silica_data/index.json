@@ -1,0 +1,1 @@
+{"bundle_id": "openssh", "name": "OpenSSH", "version": "6.7p1-13", "tagline": "secure remote access between machines", "homepage": "https://shuga.co/", "developer": {"name": "", "email": ""}, "maintainer": {"name": "Jay Freeman (saurik) ", "email": ""}, "section": "Networking", "works_min": "", "works_max": "", "featured": "", "dependencies": "openssl"}

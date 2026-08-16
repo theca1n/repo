@@ -1,0 +1,85 @@
+#!/bin/sh
+# iOS 9/10/11/12 - Mega Untrusted Hosts Blocker:            #
+# Say goodbye to ads, spies, tracking and untrusted hosts.  #
+#                                                           #
+# ********************************************************* #
+# ----------------- Updated: Mar-25-2019 ------------------ #
+# ********************************************************* #
+#                                                           #
+# Thanks winhelp2002 & 0th3lo for their work. I also added  #
+# some hosts from my personnal iOS and MacOS experience.    #
+#                                                           #
+# Thanks to PoomSmart with LetMeBlock for iOS 12 that helps #
+# load /etc/hosts.lmb and bypass the 1MB mDNSResponder      #
+# limit.                                                    #
+#                                                           #
+# https://repo.thireus.com                                  #
+# © 2019 Thireus Repository. All Rights Reserved.           #
+
+echo 'FYI YOU ARE CURRENTLY BLOCKING '$(cat /System/Library/hosts.thireus.muhb | grep -e ^"0" -e ^"::" | sed 's/^[^\t\s ]\{1,\}\s*//' | sed 's/ .*//' | sort -u  | wc -l | sed 's/ *//')' UNIQUE HOSTS' && \
+echo 'FYI YOUR MUHB HOSTS FILE CONTAINS '$(cat /System/Library/hosts.thireus.muhb | grep -v ^"#" | grep -v ^"-" | grep -v ^$ | wc -l | sed 's/ *//')' ENTRIES (VALID IPV4 & IPv6 LINES)' && \
+echo 'FYI YOUR MUHB HOSTS FILE SIZE IS '$(ls -lh --block-size=K /System/Library/hosts.thireus.muhb | sed 's/.* \([0-9]*\)K.*/\1/')'K' && \
+ls -l /System/Library/hosts.thireus.muhb
+
+MD5SUM=$(md5sum /System/Library/hosts.thireus.muhb | head -c32)
+
+echo 'REMOVING THIREUS HOSTS ENTRIES' && \
+if [ -e /System/Library/hosts.thireus.muhb.md5 ] && [[ "$(cat /System/Library/hosts.thireus.muhb.md5)" == "$MD5SUM" ]]; then
+	echo 'NO CHANGES DETECTED SINCE LAST INSTALLATION'
+else
+	echo 'IT APPEARS YOU HAD CUSTOMISED ENTRIES IN YOUR /System/Library/hosts.thireus.muhb FILE. THEY WILL NOW BE REMOVED. MAKE SURE THEY ARE PRESENT IN YOUR /etc/hosts FILE.'
+fi
+
+echo 'REMOVING SYMLINK' && \
+rm -f /etc/hosts.lmb
+
+echo 'REMOVING /System/Library/hosts.thireus.muhb FILE (IF IT EXISTS)' && \
+if [ ! -e /System/Library/hosts.thireus.muhb ]
+then
+	echo 'NO /System/Library/hosts.thireus.muhb HOSTS FILE FOUND'
+else
+	rm -f /System/Library/hosts.thireus.muhb && \
+	echo '/System/Library/hosts.thireus.muhb FILE REMOVED'
+fi
+
+echo 'REMOVING BACKUP FILE' && \
+if [ ! -e /System/Library/hosts.thireus.muhb.bak ]
+then
+	echo 'NO BACKUP HOSTS FILE FOUND (/System/Library/hosts.thireus.muhb.bak)'
+else
+	rm -f /System/Library/hosts.thireus.muhb.bak && \
+	echo 'BACKUP FILE REMOVED'
+fi
+
+echo 'FYI YOU ARE NOW BLOCKING '$(cat /etc/hosts | grep -e ^"0" -e ^"::" | sed 's/^[^\t\s ]\{1,\}\s*//' | sed 's/ .*//' | sort -u  | wc -l | sed 's/ *//')' UNIQUE HOSTS' && \
+echo 'FYI YOUR HOSTS FILE CONTAINS '$(cat /etc/hosts | grep -v ^"#" | grep -v ^"-" | grep -v ^$ | wc -l | sed 's/ *//')' ENTRIES (VALID IPV4 & IPv6 LINES)' && \
+echo 'FYI YOUR HOSTS FILE SIZE IS '$(ls -lh --block-size=K /etc/hosts | sed 's/.* \([0-9]*\)K.*/\1/')'K' && \
+ls -l /etc/hosts
+
+echo 'REMOVING MD5SUM FILE' && \
+rm -f /System/Library/hosts.thireus.muhb.md5
+
+echo 'KILLING DAEMONS... IF IT HANGS HERE, RESTART YOUR DEVICE!!!'
+
+if [[ -n $(ps aux | grep 'discoveryd' | grep ^_mdnsresponder) ]]
+then
+	echo 'RESTARTING discoveryd'
+	# FIX CPU 100% AFTER THE INSTALL
+	killall discoveryd && echo 'discoveryd RESTARTED'
+fi
+if [[ -n $(ps aux | grep 'mDNSResponder' | grep ^_mdnsresponder) ]]
+then
+	echo 'RESTARTING mDNSResponder'
+	# REFRESH mDNSResponder cache
+	killall -9 mDNSResponder && echo 'mDNSResponder RESTARTED'
+fi
+if [[ -n $(ps aux | grep 'mDNSResponderHelper' | grep ^root) ]]
+then
+	echo 'KILLING mDNSResponderHelper (this will take 5 seconds)'
+	# KILL mDNSResponderHelper for LetMeBlock
+	killall -9 mDNSResponderHelper; sleep 5 && killall -9 mDNSResponderHelper && echo 'mDNSResponderHelper KILLED'
+fi
+
+echo 'UNINSTALLED (NO REBOOT NEEDED)'
+
+exit 0

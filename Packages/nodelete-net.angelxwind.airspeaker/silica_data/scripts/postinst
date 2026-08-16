@@ -1,0 +1,9 @@
+#!/bin/sh
+#karen was here o u o
+echo Killing Preferences...
+killall -9 Preferences
+echo Preferences killed.
+echo Starting AirSpeaker daemon...
+chown root:wheel /Library/LaunchDaemons/net.angelxwind.airspeaker.plist
+launchctl load /Library/LaunchDaemons/net.angelxwind.airspeaker.plist
+echo AirSpeaker daemon started.

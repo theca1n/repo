@@ -1,0 +1,11 @@
+#!/bin/sh
+chmod 644 /Applications/Music.app/Icon*.png
+chown root:wheel /Applications/Music.app/Icon*.png
+/usr/bin/uicache
+
+if [ -n "$CYDIA" ]; then
+    echo "finish:restart" >&2
+fi
+
+exit 0
+

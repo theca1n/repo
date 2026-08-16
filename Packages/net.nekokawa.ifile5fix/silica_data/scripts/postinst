@@ -1,0 +1,11 @@
+#!/bin/bash
+
+echo "[ INFO ] Backup iFile..."
+cp /Applications/iFile.app/iFile /Applications/iFile.app/iFile.bak
+echo "[ INFO ] Patching iFile..."
+sed -i 's/iFile5/iFile4/g' /Applications/iFile.app/iFile
+if [ $? -eq 0 ]; then
+	echo "[  OK  ] Successful to patch iFile!"
+else
+	echo "[FAILED] Failed to patch iFile..."
+fi

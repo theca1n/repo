@@ -1,0 +1,51 @@
+#!/bin/sh
+# iodine 0.6.0-rc1 (IPv4 over DNS tunnel):                  #
+# iodine lets you tunnel IPv4 data through a DNS server.    #
+#                                                           #
+# ********************************************************* #
+# ----------------- Updated: Mar-31-2018 ------------------ #
+# ********************************************************* #
+#                                                           #
+# Thanks to Kryo, yarrick, Doorman, D4rkM4t3r.              #
+#                                                           #
+# https://repo.thireus.com                                  #
+# © 2018 Thireus Repository. All Rights Reserved.           #
+
+resolv='#
+# iOS Notice
+#
+# This file is not used by the host name and address resolution
+# or the DNS query routing mechanisms used by most processes on
+# this iOS system.
+#
+# This file has been created by Thireus for ionide (repo.thireus.com).
+#
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+'
+
+if [ ! -e /etc/resolv.conf ]
+then
+
+	echo "$resolv" > /etc/resolv.conf && \
+	echo '/etc/resolv.conf CREATED' && \
+	echo '/etc/resolv.conf OK'
+	
+else
+	
+	if grep -q "^nameserver" /etc/resolv.conf
+	then
+		echo '/etc/resolv.conf OK'
+	else
+		mv /etc/resolv.conf /etc/resolv.conf.thireus.bak && \
+		echo '/etc/resolv.conf SEEMS BROKEN, BAKUP CREATED' && \
+		echo "$resolv" > /etc/resolv.conf && \
+		echo 'NEW /etc/resolv.conf CREATED'
+	fi
+	
+fi
+
+echo 'UPDATING permissions'
+chown root:wheel /usr/bin/iodine && chmod 755 /usr/bin/iodine
+
+echo 'INSTALLATION OK'

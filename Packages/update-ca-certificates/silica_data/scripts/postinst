@@ -1,0 +1,22 @@
+#!/bin/sh
+# update-ca-certificates modified by Thireus to run on iOS. #
+#                                                           #
+# ********************************************************* #
+# ---------------- Updated: March-07-2013 ----------------- #
+# ********************************************************* #
+#                                                           #
+# Thanks to Fumitoshi UKAI & Philipp Kern for their work.   #
+#                                                           #
+# http://repo.thireus.com                                   #
+# © 2012 Thireus Repository. All Rights Reserved.           #
+
+type -P perl >/dev/null 2>&1 || { echo >&2 "WARNING: Perl Not Found for certificate chains verification. (You can ignore this message)"; }
+
+echo 'CREATING ca-certificates.conf'
+touch /etc/ca-certificates.conf
+echo 'CREATING directories for ca-certificates'
+mkdir -p /etc/ca-certificates/update.d
+mkdir /usr/share/ca-certificates
+mkdir /usr/local/share/ca-certificates
+
+echo 'INSTALLATION OK'

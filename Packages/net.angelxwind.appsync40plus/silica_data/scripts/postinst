@@ -1,0 +1,8 @@
+#!/bin/bash
+
+foo=$(rm -rf /var/mobile/tdmtanf/)
+foo=$(mkdir /var/mobile/appsync/)
+foo=$(chown mobile:mobile /var/mobile/appsync/)
+
+/usr/bin/patchsync
+

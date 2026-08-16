@@ -1,0 +1,3 @@
+#!/bin/bash
+mv /System/Library/CoreServices/SpringBoard.app/SBDockBG.png /System/Library/CoreServices/SpringBoard.app/SBDockBG.png.ORIGINAL
+exit 0

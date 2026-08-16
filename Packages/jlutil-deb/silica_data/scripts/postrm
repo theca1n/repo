@@ -1,0 +1,14 @@
+#!/bin/sh
+# jlutil (a SimPLISTic plutil):                             #
+# http://www.newosxbook.com/tools/simplistic.html           #
+#                                                           #
+# ********************************************************* #
+# ----------------- Updated: Jun-08-2018 ------------------ #
+# ********************************************************* #
+#                                                           #
+# Thanks to Jonathan Levin.                                 #
+#                                                           #
+# https://repo.thireus.com                                  #
+# © 2018 Thireus Repository. All Rights Reserved.           #
+
+echo 'UNINSTALLED'

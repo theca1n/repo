@@ -1,0 +1,13 @@
+#!/bin/bash
+
+#declare -a cydia
+#cydia=($CYDIA)
+
+# wipe old versions because of crashing
+#rm /var/mobile/Documents/.iomfgamma.dat
+
+#if [[ ${CYDIA+@} ]]; then
+#	eval "echo 'finish:reboot' >&${cydia[0]}"
+# else
+#	echo "Please reboot to clear color settings."
+# fi

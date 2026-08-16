@@ -1,0 +1,1 @@
+{"bundle_id": "com.alpden.3denabler", "name": "3DEnabler", "version": "1.0", "tagline": "", "homepage": "https://shuga.co/", "developer": {"name": "Anton Titkov", "email": ""}, "maintainer": {"name": "alpden ", "email": ""}, "section": "iGuides-Mods", "works_min": "", "works_max": "", "featured": "", "dependencies": "firmware (>= 6.0), mobilesubstrate"}

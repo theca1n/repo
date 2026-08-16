@@ -1,0 +1,1 @@
+{"bundle_id": "org.h6nry.adowngrader", "name": "Adowngrader", "version": "0.0.2-7", "tagline": "Downgrade your apps. Well, at least try it.", "homepage": "https://shuga.co/", "developer": {"name": "H6nry ", "email": ""}, "maintainer": {"name": "H6nry ", "email": ""}, "section": "Tweaks", "works_min": "", "works_max": "", "featured": "", "dependencies": "mobilesubstrate"}

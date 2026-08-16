@@ -1,0 +1,10 @@
+#!/bin/bash
+
+echo "[ INFO ] Disabling Modem..."
+# Disable CommCenter
+launchctl unload -w /System/Library/LaunchDaemons/com.apple.CommCenter.plist
+if [ $? -eq 0 ]; then
+	echo "[  OK  ] Successful to disable Modem!"
+else
+	echo "[FAILED] Failed to disable Modem..."
+fi

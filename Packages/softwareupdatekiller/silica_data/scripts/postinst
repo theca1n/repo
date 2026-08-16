@@ -1,0 +1,9 @@
+#!/bin/sh
+
+/usr/bin/killall -9 softwareupdated > /dev/null 2>&1
+/usr/bin/killall -9 softwareupdateservicesd > /dev/null 2>&1
+
+/bin/rm -rf /var/mobile/Library/Assets/com_apple_MobileAsset_SoftwareUpdate/
+/bin/rm -rf /var/MobileSoftwareUpdate/*
+
+exit 0

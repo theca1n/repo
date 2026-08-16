@@ -1,0 +1,70 @@
+#!/bin/sh
+# Experimental Untrusted Hosts Blocker:                     #
+# Additional experimental hosts for Untrusted Hosts Blocker #
+#                                                           #
+# ********************************************************* #
+# ----------------- Updated: Mar-25-2019 ------------------ #
+# ********************************************************* #
+#                                                           #
+# https://repo.thireus.com                                  #
+# © 2019 Thireus Repository. All Rights Reserved.           #
+
+echo 'FYI YOU ARE CURRENTLY BLOCKING '$(cat /etc/hosts | grep -e ^"0" -e ^"::" | sed 's/^[^\t\s ]\{1,\}\s*//' | sed 's/ .*//' | sort -u  | wc -l | sed 's/ *//')' UNIQUE HOSTS' && \
+echo 'FYI YOUR HOSTS FILE CONTAINS '$(cat /etc/hosts | grep -v ^"#" | grep -v ^"-" | grep -v ^$ | wc -l | sed 's/ *//')' ENTRIES (VALID IPV4 & IPv6 LINES)' && \
+echo 'FYI YOUR HOSTS FILE SIZE IS '$(ls -lh --block-size=K /etc/hosts | sed 's/.* \([0-9]*\)K.*/\1/')'K' && \
+ls -l /etc/hosts
+
+MD5SUM=$(md5sum /etc/hosts | head -c32)
+
+echo 'REMOVING THIREUS EXPERIMENTAL HOSTS ENTRIES' && \
+if [ -e /etc/hosts.thireus.experimental.md5 ] && [[ "$(cat /etc/hosts.thireus.experimental.md5)" == "$MD5SUM" ]] && [ -e /etc/hosts.thireus.experimental.bak ]; then
+	echo 'NO CHANGES DETECTED SINCE LAST INSTALLATION' && \
+	mv -f /etc/hosts.thireus.experimental.bak /etc/hosts && \
+	echo 'BACKUP FILE RESTORED'
+else
+	echo 'PLEASE WAIT!!!!! (removal can take up to 3 minutes)' && \
+	sed -n -e '/## START_THIREUS_EXPERIMENTAL_HOSTS ##/{' -e 'p' -e ':a' -e 'N' -e '/## END_THIREUS_EXPERIMENTAL_HOSTS ##/!ba' -e 's/.*\n//' -e '}' -e 'p' /etc/hosts | grep -v '## START_THIREUS_EXPERIMENTAL_HOSTS ##' | grep -v '## END_THIREUS_EXPERIMENTAL_HOSTS ##' > /etc/hosts.thireus.experimental.tmp && \
+	mv -f /etc/hosts.thireus.experimental.tmp /etc/hosts && \
+	
+	echo 'REMOVING EXPERIMENTAL BACKUP FILE' && \
+	if [ ! -e /etc/hosts.thireus.experimental.bak ]
+	then
+		echo 'WARNING NO EXPERIMENTAL BACKUP HOSTS FILE FOUND (/etc/hosts.thireus.experimental.bak)'
+	else
+		rm -f /etc/hosts.thireus.experimental.bak && \
+		echo 'EXPERIMENTAL BACKUP FILE REMOVED'
+	fi
+fi
+
+echo 'FYI YOU ARE NOW BLOCKING '$(cat /etc/hosts | grep -e ^"0" -e ^"::" | sed 's/^[^\t\s ]\{1,\}\s*//' | sed 's/ .*//' | sort -u  | wc -l | sed 's/ *//')' UNIQUE HOSTS' && \
+echo 'FYI YOUR HOSTS FILE CONTAINS '$(cat /etc/hosts | grep -v ^"#" | grep -v ^"-" | grep -v ^$ | wc -l | sed 's/ *//')' ENTRIES (VALID IPV4 & IPv6 LINES)' && \
+echo 'FYI YOUR HOSTS FILE SIZE IS '$(ls -lh --block-size=K /etc/hosts | sed 's/.* \([0-9]*\)K.*/\1/')'K' && \
+ls -l /etc/hosts
+
+echo 'REMOVING EXPERIMENTAL MD5SUM FILE' && \
+rm -f /etc/hosts.thireus.experimental.md5
+
+echo 'KILLING DAEMONS... IF IT HANGS HERE, RESTART YOUR DEVICE!!!'
+
+if [[ -n $(ps aux | grep 'discoveryd' | grep ^_mdnsresponder) ]]
+then
+	echo 'RESTARTING discoveryd'
+	# FIX CPU 100% AFTER THE INSTALL
+	killall discoveryd && echo 'discoveryd RESTARTED'
+fi
+if [[ -n $(ps aux | grep 'mDNSResponder' | grep ^_mdnsresponder) ]]
+then
+	echo 'RESTARTING mDNSResponder'
+	# REFRESH mDNSResponder cache
+	killall -9 mDNSResponder && echo 'mDNSResponder RESTARTED'
+fi
+if [[ -n $(ps aux | grep 'mDNSResponderHelper' | grep ^root) ]]
+then
+	echo 'KILLING mDNSResponderHelper (this will take 5 seconds)'
+	# KILL mDNSResponderHelper for LetMeBlock
+	killall -9 mDNSResponderHelper; sleep 5 && killall -9 mDNSResponderHelper && echo 'mDNSResponderHelper KILLED'
+fi
+
+echo 'UNINSTALLED (NO REBOOT NEEDED)'
+
+exit 0

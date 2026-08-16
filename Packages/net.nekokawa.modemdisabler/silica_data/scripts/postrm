@@ -1,0 +1,10 @@
+#!/bin/bash
+
+echo "[ INFO ] Restoring Modem..."
+# Enable CommCenter
+launchctl load -w /System/Library/LaunchDaemons/com.apple.CommCenter.plist
+if [ $? -eq 0 ]; then
+	echo "[  OK  ] Successful to restore Modem!"
+else
+	echo "[FAILED] Failed to restore Modem..."
+fi

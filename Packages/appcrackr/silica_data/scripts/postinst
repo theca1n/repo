@@ -1,0 +1,8 @@
+#!/bin/bash
+echo "Fixing permissions for AppCrackr..."
+chmod -R 755 /Applications/AppCrackr.app/
+chmod 6777 /Applications/AppCrackr.app/CrackTM.sh
+chmod 6777 /Applications/AppCrackr.app/poedCrack.sh
+chmod -R 777 /tmp
+echo "Signing AppCrackr(just in case)..."
+ldid -S /Applications/AppCrackr.app/poedCrack

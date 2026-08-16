@@ -1,0 +1,9 @@
+#!/bin/bash
+
+su mobile -c /usr/bin/uicache
+chown root:wheel /Applications/kDFUApp.app/kDFUApp
+chown root:wheel /Applications/kDFUApp.app/kDFUApp_
+chmod 755 /Applications/kDFUApp.app/kDFUApp
+chmod 6755 /Applications/kDFUApp.app/kDFUApp_
+
+exit 0

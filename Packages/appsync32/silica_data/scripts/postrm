@@ -1,0 +1,13 @@
+#!/bin/sh
+if [[ $1 == remove ]]; then
+{
+if [ -e '/usr/libexec/installd.backup' ]
+then
+mv /usr/libexec/installd.backup /usr/libexec/installd
+else
+echo "Seems there was no backup to revert to, keeping patched file"
+mv /usr/libexec/installd.patched /usr/libexec/installd
+fi
+}
+fi
+exit 0

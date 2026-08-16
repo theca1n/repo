@@ -1,0 +1,5 @@
+#!/bin/sh
+for d in /Library/MobileSubstrate /Library/MobileSubstrate/DynamicLibraries; do
+  [ -d "$d" ] && chmod 0755 "$d" 2>/dev/null || true
+done
+exit 0

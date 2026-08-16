@@ -1,0 +1,1 @@
+{"bundle_id": "com.fem67.legacyui", "name": "LegacyUI", "version": "0.0.1-1+debug", "tagline": "An awesome MobileSubstrate tweak!", "homepage": "https://shuga.co/", "developer": {"name": "fem67", "email": ""}, "maintainer": {"name": "fem67", "email": ""}, "section": "Tweaks", "works_min": "", "works_max": "", "featured": "", "dependencies": "mobilesubstrate (>= 0.9.5000)"}

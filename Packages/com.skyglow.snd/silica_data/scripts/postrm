@@ -1,0 +1,35 @@
+#!/bin/sh
+set -e
+
+echo "[Skyglow] Running removal script"
+
+# Detect rootless
+JB_PREFIX=""
+if [ -d /var/jb ]; then
+    JB_PREFIX="/var/jb"
+fi
+
+PLIST_PATH="$JB_PREFIX/Library/LaunchDaemons/com.skyglow.snd.plist"
+
+echo "[SGN] Using prefix: ${JB_PREFIX:-/}"
+
+if [ -f "$PLIST_PATH" ]; then
+    if command -v launchctl >/dev/null 2>&1; then
+        echo "[SGN] Unloading daemon with launchctl"
+        launchctl unload "$PLIST_PATH" 2>/dev/null || true
+    else
+        echo "[SGN] Unloading daemon with launchctl"
+        launchctl unload "$PLIST_PATH" 2>/dev/null || true
+    fi
+else
+    echo "[SGN] Plist not found: $PLIST_PATH"
+fi
+
+# Optional: remove plist file
+# rm -f "$PLIST_PATH"
+
+# Optional: remove keys (if you want to wipe state on uninstall)
+# rm -rf "$KEYS_PATH"
+
+echo "[SGN] Removal complete"
+exit 0

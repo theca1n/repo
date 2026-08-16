@@ -1,0 +1,1 @@
+{"bundle_id": "openssl", "name": "OpenSSL", "version": "0.9.8zg-13", "tagline": "SSL library and cryptographic tools", "homepage": "https://shuga.co/", "developer": {"name": "", "email": ""}, "maintainer": {"name": "Jay Freeman (saurik) ", "email": ""}, "section": "Security", "works_min": "", "works_max": "", "featured": ""}

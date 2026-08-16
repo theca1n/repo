@@ -1,0 +1,10 @@
+#!/bin/sh
+
+cd /System/Library/PrivateFrameworks/Celestial.framework/N88/
+
+mv AVCapture.plist AVCapture.plist.bak
+mv CameraRollValidator.plist CameraRollValidator.plist.bak
+mv CameraSetup.plist CameraSetup.plist.bak
+mv MediaValidator.plist MediaValidator.plist.bak
+
+exit 0

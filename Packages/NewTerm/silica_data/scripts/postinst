@@ -1,0 +1,23 @@
+#!/bin/sh
+# NewTerm - NewTerm - MobileTerminal iOS 7                  #
+# MobileTerminal with iOS 7 + 4" screen support.            #
+#                                                           #
+# ********************************************************* #
+# ----------------- Updated: Oct-30-2015 ------------------ #
+# ********************************************************* #
+#                                                           #
+# Thanks kirbylover4000 his work.                           #
+#                                                           #
+# http://repo.thireus.com                                   #
+# © 2012 Thireus Repository. All Rights Reserved.           #
+
+echo 'UPDATING permissions'
+chown -R root:wheel /Applications/Terminal.app
+
+echo 'SIGNING binary'
+ldid -S /Applications/Terminal.app/Terminal 
+
+echo 'REBUILDING UI cache'
+su mobile -c uicache
+
+echo 'INSTALLATION OK'

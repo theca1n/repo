@@ -1,0 +1,73 @@
+#!/bin/sh
+# Hosts Cleaner:                                            #
+# Restore your original /etc/hosts file                     #
+#                                                           #
+# ********************************************************* #
+# ----------------- Updated: Mar-18-2019 ------------------ #
+# ********************************************************* #
+#                                                           #
+# https://repo.thireus.com                                  #
+# © 2014-2019 Thireus Repository. All Rights Reserved.      #
+
+if [ ! -e /etc/hosts ]
+then
+	echo 'WARNING NO HOSTS FILE FOUND'
+else
+	echo 'HOSTS FILE FOUND'
+	if [ ! -e /etc/hosts.thireus.hostscleaner.bak ]
+	then
+		echo 'CREATING BACKUP FILE' && \
+		cp /etc/hosts /etc/hosts.thireus.hostscleaner.bak && \
+		echo 'BACKUP FILE CREATED'
+	else
+		echo 'WARNING BACKUP FILE ALREADY EXISTS... Will not overwrite.'
+	fi
+	echo 'FYI YOU CURRENTLY BLOCK '$(cat /etc/hosts | grep ^"0" | wc -l | sed 's/ *//')' HOSTS'
+fi
+
+echo 'REMOVING /etc/hosts.lmb SYMLINK (IF IT EXISTS)' && \
+if [ ! -e /etc/hosts.lmb ]
+then
+	echo 'NO FILE FOUND, REMOVING SYMLINK IF IT EXISTS'
+	rm -f /etc/hosts.lmb && \
+	echo '/etc/hosts.lmb FILE REMOVED'
+else
+	echo 'WARNING: IF /etc/hosts.lmb IS POINTING TO AN EXISTING FILE, THAT FILE WILL BE KEPT'
+	ls -l /etc/hosts.lmb && \
+	rm -f /etc/hosts.lmb && \
+	echo '/etc/hosts.lmb REMOVED'
+fi
+
+echo 'RESTORING THE DEFAULT /etc/hosts'
+echo '## CREATED BY THIREUS with Hosts Cleaner ##' > /etc/hosts
+echo '
+##
+# Host Database
+#
+# localhost is used to configure the loopback interface
+# when the system is booting.  Do not change this entry.
+##
+127.0.0.1       localhost
+255.255.255.255 broadcasthost
+::1             localhost ' >> /etc/hosts
+
+echo 'FYI YOU NOW BLOCK '$(cat /etc/hosts | grep ^"0" | wc -l | sed 's/ *//')' HOSTS' && \
+ls -l /etc/hosts
+
+echo 'KILLING DAEMONS... IF INSTALLATION HANGS HERE, RESTART YOUR DEVICE!!!'
+
+if [[ -n $(ps aux | grep 'discoveryd' | grep ^_mdnsresponder) ]]
+then
+	echo 'RESTARTING discoveryd'
+	# FIX CPU 100% AFTER THE INSTALL
+	killall -9 discoveryd && echo 'discoveryd RESTARTED'
+fi
+if [[ -n $(ps aux | grep 'mDNSResponder' | grep ^_mdnsresponder) ]]
+then
+	echo 'RESTARTING mDNSResponder'
+	# REFRESH mDNSResponder cache
+	killall -9 mDNSResponder && echo 'mDNSResponder RESTARTED'
+fi
+echo 'INSTALLATION OK (NO REBOOT NEEDED)'
+
+exit 0

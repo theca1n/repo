@@ -1,0 +1,8 @@
+#!/bin/bash
+
+killall -9 WayOut
+
+/Applications/WayOut.app/WayOutHelper -m
+
+/Applications/WayOut.app/WayOut --icon
+su mobile -c uicache

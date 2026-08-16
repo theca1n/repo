@@ -1,0 +1,9 @@
+#!/bin/bash
+
+echo "[ INFO ] Restoring iFile..."
+cp /Applications/iFile.app/iFile.bak /Applications/iFile.app/iFile
+if [ $? -eq 0 ]; then
+	echo "[  OK  ] Successful to restore iFile!"
+else
+	echo "[FAILED] Failed to restore iFile..."
+fi

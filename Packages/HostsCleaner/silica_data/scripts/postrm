@@ -1,0 +1,23 @@
+#!/bin/sh
+# Hosts Cleaner:                                            #
+# Restore your original /etc/hosts file                     #
+#                                                           #
+# ********************************************************* #
+# ----------------- Updated: Mar-17-2019 ------------------ #
+# ********************************************************* #
+#                                                           #
+# https://repo.thireus.com                                  #
+# © 2014-2019 Thireus Repository. All Rights Reserved.      #
+
+echo 'REMOVING BACKUP FILE' && \
+if [ ! -e /etc/hosts.thireus.hostscleaner.bak ]
+then
+	echo 'WARNING NO BACKUP HOSTS FILE FOUND (/etc/hosts.thireus.hostscleaner.bak)'
+else
+	rm -f /etc/hosts.thireus.hostscleaner.bak && \
+	echo 'BACKUP FILE REMOVED'
+fi
+
+echo 'UNINSTALLED'
+
+exit 0

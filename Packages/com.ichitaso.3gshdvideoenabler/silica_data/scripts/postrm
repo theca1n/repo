@@ -1,0 +1,14 @@
+#!/bin/sh
+
+cd /System/Library/PrivateFrameworks/Celestial.framework/N88/
+
+mv AVCapture.plist.bak AVCapture.plist
+mv CameraRollValidator.plist.bak CameraRollValidator.plist
+mv CameraSetup.plist.bak CameraSetup.plist
+mv MediaValidator.plist.bak MediaValidator.plist
+
+declare -a cydia
+cydia=($CYDIA)
+if [[ ${CYDIA+@} ]]; then
+    eval "echo 'finish:restart' >&${cydia[0]}"
+fi

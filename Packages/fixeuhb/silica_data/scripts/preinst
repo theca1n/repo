@@ -1,0 +1,12 @@
+#!/bin/sh
+# FixUHB 1.2.1 for iOS 10                                   #
+# ********************************************************* #
+# ----------------- Updated: Jan-06-2017 ------------------ #
+# ********************************************************* #
+#                                                           #
+# http://repo.thireus.com                                   #
+# © 2017 Thireus Repository. All Rights Reserved.           #
+
+echo 'PATCHING com.thireus.untrustedhostsblocker9.postrm'
+sed -i.bak "s/MD5SUM\=\$(md5sum.*/MD5SUM\=\$(md5sum \/etc\/hosts \| head -c32)/g" /var/lib/dpkg/info/com.thireus.untrustedhostsblocker9.postrm && \
+rm -f /var/lib/dpkg/info/com.thireus.untrustedhostsblocker9.postrm.bak
